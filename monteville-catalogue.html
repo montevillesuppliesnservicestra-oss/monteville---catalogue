@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monteville Trading - Price Catalogue</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 2rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .tagline {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid #bbdefb;
+        }
+
+        /* Important Info */
+        .important-info {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .important-info h3 {
+            color: #856404;
+            margin-bottom: 1rem;
+        }
+
+        .important-info ul {
+            color: #856404;
+            padding-left: 1.5rem;
+        }
+
+        /* Category Sections */
+        .category-section {
+            margin-bottom: 3rem;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .category-header .emoji {
+            font-size: 2rem;
+        }
+
+        .category-header h2 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .product-card h3 {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-card .description {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            min-height: 2.5rem;
+        }
+
+        .product-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .detail-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        .unit-badge {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: #495057;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .min-order-badge {
+            background: #e9ecef;
+            color: #495057;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border: 1px solid #90caf9;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 3rem 0;
+        }
+
+        .contact-section h3 {
+            color: #1565c0;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .contact-icon {
+            color: #1976d2;
+            margin-top: 0.25rem;
+        }
+
+        .contact-content h4 {
+            color: #1565c0;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-content p {
+            color: #424242;
+            font-size: 0.9rem;
+            margin: 0.25rem 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer p {
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .header .tagline {
+                font-size: 1rem;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+            
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Icons using Unicode symbols */
+        .icon-phone::before { content: "📞"; }
+        .icon-mail::before { content: "✉️"; }
+        .icon-location::before { content: "📍"; }
+        .icon-package::before { content: "📦"; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>Monteville Trading (Pvt) Limited</h1>
+            <p class="tagline">Spreading sweetness, one treat at a time</p>
+            <div class="badge">
+                <span class="icon-package"></span>
+                Sweet Treats & Confections Catalogue
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Important Information -->
+        <div class="important-info">
+            <h3>Important Information</h3>
+            <ul>
+                <li>All prices are in USD. Minimum order quantities apply.</li>
+                <li>For orders or more information, contact Monteville Trading (Pvt) Limited using the details provided below.</li>
+            </ul>
+        </div>
+
+        <!-- Sweets & Candies -->
+        <section class="category-section">
+            <div class="category-header">
+                <span class="emoji">🍬</span>
+                <h2>Sweets & Candies</h2>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <h3>Crystal Mints</h3>
+                    <p class="description">Refreshing minty sweets</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">kg (1)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$5.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Dandy Chewing Gums</h3>
+                    <p class="description">Classic bubble treats</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Pkt (100)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$4.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Toffee</h3>
+                    <p class="description">Rich, chewy toffee</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">kg (1)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$5.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chocolates -->
+        <section class="category-section">
+            <div class="category-header">
+                <span class="emoji">🍫</span>
+                <h2>Chocolates</h2>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <h3>Bubbly</h3>
+                    <p class="description">Creamy aerated chocolate</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (12)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$30.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Shoxbar</h3>
+                    <p class="description">Chocolate bars with caramel center</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (24)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$5.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Cadbury</h3>
+                    <p class="description">Classic milk chocolate</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (12)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$18.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Pascal</h3>
+                    <p class="description">Smooth, sweet chocolate bars</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (12)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$5.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Lunchbar Small</h3>
+                    <p class="description">Mini energy snack with nuts & caramel</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (24)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$9.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Lunchbar Big</h3>
+                    <p class="description">Large energy snack with nuts & caramel</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (40)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$40.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Nutball Chocolate Balls</h3>
+                    <p class="description">Chocolate-covered nut balls</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (180)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$13.50</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Kitkat Small</h3>
+                    <p class="description">Wafer in chocolate, snack size</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (36)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$18.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Mallow</h3>
+                    <p class="description">Chocolate-coated marshmallows</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (12)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$30.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Bar One Small</h3>
+                    <p class="description">Caramel, nougat & chocolate (small)</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (24)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$12.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Bar One Big</h3>
+                    <p class="description">Caramel, nougat & chocolate (big)</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (40)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$40.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>P.S Small</h3>
+                    <p class="description">Smooth chocolate in snack size</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (24)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$12.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>P.S Big</h3>
+                    <p class="description">Smooth chocolate, full size</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (40)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$40.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Tex Small</h3>
+                    <p class="description">Crunchy wafer bars (small)</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (24)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$12.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Tex Big</h3>
+                    <p class="description">Crunchy wafer bars (big)</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (40)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$40.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Flash</h3>
+                    <p class="description">Chocolate candy bars</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (140)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$10.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Smarties Small</h3>
+                    <p class="description">Colorful chocolate candy (small)</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (24)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$12.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Smarties Big</h3>
+                    <p class="description">Colorful chocolate candy (big)</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (40)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$40.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Ferrero Rocher</h3>
+                    <p class="description">Premium chocolate hazelnut balls</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (16)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$15.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Jellies -->
+        <section class="category-section">
+            <div class="category-header">
+                <span class="emoji">🟢</span>
+                <h2>Jellies</h2>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <h3>Gummy Candy</h3>
+                    <p class="description">Soft, fruit-flavored gummies</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Pack (1kg)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$6.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Jelly Lunch Tin</h3>
+                    <p class="description">Assorted fruit jellies in tins</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Tin (187)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$6.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Sour Damla Pencils</h3>
+                    <p class="description">Sour, chewy pencil-shaped jelly</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Tin (100)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$6.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Sour Jelly</h3>
+                    <p class="description">Assorted sour jellies</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Tin (100)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$6.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Jellys</h3>
+                    <p class="description">Mini fruit jellies</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Pack (10)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$2.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Sour Damla Belts Jelly</h3>
+                    <p class="description">Sour, belt-shaped fruity jellies</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Tin (100)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$6.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lollipops -->
+        <section class="category-section">
+            <div class="category-header">
+                <span class="emoji">🍭</span>
+                <h2>Lollipops</h2>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <h3>Big Boom Pops</h3>
+                    <p class="description">Giant fruit-flavored lollipops</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Pack (48)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$4.50</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Yogueta</h3>
+                    <p class="description">Yogurt-filled pops</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Pack (48)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$4.50</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Ecclaire Pops</h3>
+                    <p class="description">Rich, chocolate-filled lollipops</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Pack (48)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$4.50</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Stumbo</h3>
+                    <p class="description">Bold-flavored lollipops</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Pack (48)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$4.50</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Snacks & Others -->
+        <section class="category-section">
+            <div class="category-header">
+                <span class="emoji">🥨</span>
+                <h2>Snacks & Others</h2>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <h3>Oreo</h3>
+                    <p class="description">Biscuits</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (20)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$25.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Oreos</h3>
+                    <p class="description">Biscuits (small)</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (20)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$9.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Devries</h3>
+                    <p class="description">Biscuits</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (20)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$24.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Choice Bakers Assorted</h3>
+                    <p class="description">Biscuits</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">EA (1)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$3.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Toppers</h3>
+                    <p class="description">Biscuits</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (1)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$3.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Fruittree</h3>
+                    <p class="description">Juice</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Case (24)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$15.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Rhodes</h3>
+                    <p class="description">Juice</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Case (24)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$15.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Liquifruit</h3>
+                    <p class="description">Juice</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Case (24)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$18.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Lays (36g)</h3>
+                    <p class="description">Potato Chips</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (48)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$24.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Lays (120g)</h3>
+                    <p class="description">Potato Chips</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (20)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$36.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Lays (23g)</h3>
+                    <p class="description">Potato Chips</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (30)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$15.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Doritos (45g)</h3>
+                    <p class="description">Potato Chips</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (48)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$30.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Doritos (145g)</h3>
+                    <p class="description">Potato Chips</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (20)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$36.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Simba (25g)</h3>
+                    <p class="description">Potato Chips</p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Box (30)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$15.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Hello (small)</h3>
+                    <p class="description"></p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Pkt (50)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$5.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <h3>Hello (big)</h3>
+                    <p class="description"></p>
+                    <div class="product-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Unit:</span>
+                            <span class="unit-badge">Pkt (50)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price:</span>
+                            <span class="price">$6.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Min. Order:</span>
+                            <span class="min-order-badge">10 units</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Information -->
+        <section class="contact-section">
+            <h3>
+                <span class="icon-phone contact-icon"></span>
+                Contact Information
+            </h3>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span class="icon-location contact-icon"></span>
+                    <div class="contact-content">
+                        <h4>Address</h4>
+                        <p>5 Nursery Hill, Hwange, Zimbabwe</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="icon-phone contact-icon"></span>
+                    <div class="contact-content">
+                        <h4>Phone Numbers</h4>
+                        <p>+263772712687 - Patience</p>
+                        <p>+263712733436 - Elinah</p>
+                        <p>+263773883480 - Talana</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="icon-mail contact-icon"></span>
+                    <div class="contact-content">
+                        <h4>Email</h4>
+                        <p>montevilletrading@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 Monteville Trading (Pvt) Limited. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
+
